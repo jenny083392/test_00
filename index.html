@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현실 체크 일기 — 감정에서 사실을 분리하는 연습</title>
+    <meta name="description" content="감정에 휩쓸린 하루를 사실과 해석으로 나누어 보는 현실주의자용 일기 앱입니다. 자신의 생각을 한 발 떨어져서 바라보세요.">
+    <!-- Google Fonts: Noto Sans KR 및 Montserrat (영문/숫자용) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 상단 헤더 (모든 화면 공통) -->
+        <header class="app-header">
+            <div class="header-logo" id="header-logo">현실 체크 일기</div>
+            <div class="header-subtitle">Reality Check Diary</div>
+        </header>
+
+        <main class="app-content">
+            <!-- 1. 시작 화면 -->
+            <section id="start-screen" class="screen active">
+                <div class="hero-section">
+                    <div class="badge">REALISM DIARY</div>
+                    <h1 class="hero-title">현실 체크 일기</h1>
+                    <p class="hero-description">
+                        감정에 휩쓸린 하루를 <strong>사실</strong>과 <strong>해석</strong>으로 나누어 봅니다.<br>
+                        감정을 무조건 위로하기보다, 내 생각을 한 발 떨어져서 볼 수 있도록 돕는 현실주의자용 일기입니다.
+                    </p>
+                    <div class="hero-actions">
+                        <button id="btn-go-to-write" class="btn btn-primary">일기 쓰기 시작</button>
+                    </div>
+                </div>
+                <div class="intro-preview">
+                    <div class="preview-card">
+                        <span class="preview-tag">어떻게 작동하나요?</span>
+                        <p class="preview-text">"사람들이 나를 무시했다"라는 주관적인 괴로움 대신, "회의에서 내 의견에 즉각적인 피드백이 없었다"라는 객관적 사실을 먼저
+                            마주해 봅니다. 감정의 소음을 걷어내면 마음이 한결 차분해집니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 일기 작성 화면 -->
+            <section id="write-screen" class="screen">
+                <div class="screen-header">
+                    <span class="step-num">STEP 01</span>
+                    <h2 class="screen-title">오늘 있었던 일 기록하기</h2>
+                    <p class="screen-subtitle">자신의 감정, 생각, 상황을 여과 없이 자유롭게 적어주세요.</p>
+                </div>
+
+                <div class="write-container">
+                    <label for="diary-input" class="sr-only">일기 작성 내용</label>
+                    <textarea id="diary-input"
+                        placeholder="오늘 있었던 일을 자유롭게 적어보세요. 감정적으로 써도 괜찮아요.&#10;예: 오늘 회의에서 사람들이 내 말을 무시하는 것 같아 너무 속상했다..."
+                        maxlength="2000"></textarea>
+
+                    <div class="input-char-count">
+                        <span id="char-count">0</span> / 2000자
+                    </div>
+
+                    <div class="action-bar">
+                        <button id="btn-back-to-start" class="btn btn-secondary">처음으로</button>
+                        <button id="btn-analyze" class="btn btn-primary">현실 체크하기</button>
+                    </div>
+                </div>
+
+                <!-- 예시 문장 추천 영역 (동적 셔플 지원) -->
+                <div class="example-box">
+                    <div class="example-title-container">
+                        <span class="example-title">💡 어떤 상황을 써야 할지 모르겠다면? (클릭 시 자동 입력)</span>
+                        <button id="btn-shuffle-examples" class="btn-text-shuffle" type="button">🔄 다른 예시 보기</button>
+                    </div>
+                    <div class="example-items" id="example-items-container">
+                        <!-- JS로 동적 생성됨 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 결과 화면 -->
+            <section id="result-screen" class="screen">
+                <div class="screen-header">
+                    <span class="step-num">STEP 02</span>
+                    <h2 class="screen-title">현실 체크 결과</h2>
+                    <p class="screen-subtitle">내 주관적 필터를 걷어내고 객관적 상황을 마주하는 단계입니다.</p>
+                </div>
+
+                <!-- 사용자가 쓴 원문 요약 영역 -->
+                <div class="original-text-container">
+                    <h3 class="original-title">내가 기록한 일기 원문</h3>
+                    <p id="original-text-display" class="original-text-content"></p>
+                </div>
+
+                <!-- 현실 체크 요약 영역 -->
+                <div class="result-summary-container">
+                    <div class="result-summary-card">
+                        <div class="summary-card-header">
+                            <span class="summary-card-icon">🔍</span>
+                            <h3 class="summary-card-title">현실 체크 요약 (Reality Check Summary)</h3>
+                        </div>
+                        <div class="summary-card-content" id="reality-check-summary-text">
+                            <!-- JS로 단일 문단이 동적 삽입됨 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 하단 액션 버튼 -->
+                <div class="result-actions">
+                    <button id="btn-go-to-write-again" class="btn btn-primary">새 일기 쓰기</button>
+                    <button id="btn-share-guide" class="btn btn-secondary">나만을 위한 마음 가이드 보기</button>
+                </div>
+
+                <!-- 미니 안내 모달/아코디언 (가이드 영역 - 일기에 맞춰 동적 변경됨) -->
+                <div id="guide-modal" class="guide-panel hidden">
+                    <h4 id="guide-title">현실주의자의 생각 정리 팁</h4>
+                    <ul id="guide-list">
+                        <!-- JS로 동적 생성됨 -->
+                    </ul>
+                </div>
+
+                <!-- 마인드 디렉터와의 대화방 -->
+                <div class="follow-up-container chat-container">
+                    <div class="chat-header">
+                        <div class="chat-profile">
+                            <div class="chat-avatar">🌸</div>
+                            <div class="chat-profile-info">
+                                <h4 class="chat-name">마인드 디렉터 (Mind Director)</h4>
+                                <span class="chat-status"><span class="status-dot"></span>생각 코칭 중</span>
+                            </div>
+                        </div>
+                        <div class="chat-badge">COUNSELING</div>
+                    </div>
+
+                    <!-- 채팅 메시지 타임라인 -->
+                    <div class="chat-messages-container" id="chat-messages-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- JS로 동적 생성 및 대화가 오고 감 -->
+                        </div>
+
+                        <!-- 타이핑 인디케이터 (생각 중...) -->
+                        <div id="chat-typing-indicator" class="chat-bubble-container facty-container hidden">
+                            <div class="chat-avatar">🌸</div>
+                            <div class="chat-bubble typing-bubble">
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 추천 질문 칩 (Quick Replies) -->
+                    <div class="chat-suggestions-container hidden" id="chat-suggestions">
+                        <!-- JS로 동적 추천 칩 삽입됨 -->
+                    </div>
+
+                    <!-- 대화 입력창 -->
+                    <div class="chat-input-wrapper">
+                        <textarea id="follow-up-input" class="chat-input"
+                            placeholder="마인드 디렉터에게 더 이야기하고 싶은 걱정이나 내 생각을 적어보세요..." maxlength="500" rows="1"></textarea>
+                        <button id="btn-submit-follow-up" class="btn-send-chat" aria-label="메시지 전송">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2026 현실 체크 일기. 감정의 파도를 건너 단단한 사실에 서기.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

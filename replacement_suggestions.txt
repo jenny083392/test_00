@@ -1,0 +1,70 @@
+    /**
+     * 무작위로 배열에서 지정된 개수만큼 임의의 원소를 추출하는 헬퍼 함수입니다.
+     */
+    function getRandomSubset(array, size = 3) {
+        return [...array].sort(() => 0.5 - Math.random()).slice(0, size);
+    }
+
+    /**
+     * 대화의 단계(Turn)와 이전 대화 문맥에 맞게, 사용자가 편하게 응답할 수 있는
+     * 3가지 동적 추천 질문 칩을 임의로 셔플하여 반환합니다.
+     */
+    function getSuggestionsForTurn(turn, prevUserText) {
+        if (turn === 2) {
+            const pool = [
+                "스스로에게 너무 가혹한 기준을 들이댔던 것 같아요.",
+                "상대가 차갑게 대할까 봐 그게 가장 두려워요.",
+                "요즘 너무 피곤해서 생각도 더 부정적으로 흐르나 봐요.",
+                "제 해석이 사실이 아닐 수도 있다는 생각이 드네요.",
+                "상황을 너무 심각하게 받아들였던 것 같습니다.",
+                "그냥 마음이 너무 답답해서 위로를 받고 싶었어요.",
+                "제 생각이 왜곡된 것 같다는 걸 이제야 알겠어요."
+            ];
+            return getRandomSubset(pool, 3);
+        }
+        if (turn === 3) {
+            if (prevUserText.includes("기준") || prevUserText.includes("가혹") || prevUserText.includes("자책") || prevUserText.includes("완벽") || prevUserText.includes("강박")) {
+                const pool = [
+                    "스스로를 좀 더 너그럽게 안아주는 연습을 해볼게요.",
+                    "말은 쉽지만 나 자신에게 다정해지기가 참 쑥스럽네요.",
+                    "친구의 시선으로 바라보니 제 상황이 훨씬 가벼워 보여요.",
+                    "저 자신에게 너무 엄격한 부모님 같았다는 생각이 들어요.",
+                    "실수해도 괜찮다는 말을 매일 스스로에게 해주고 싶네요.",
+                    "완벽해야 한다는 부담감이 저를 갉아먹고 있었던 것 같아요."
+                ];
+                return getRandomSubset(pool, 3);
+            }
+            if (prevUserText.includes("두려") || prevUserText.includes("상대") || prevUserText.includes("겁") || prevUserText.includes("걱정") || prevUserText.includes("무서")) {
+                const pool = [
+                    "한 40% 정도로 뚝 떨어질 것 같아요.",
+                    "용기를 내서 아주 가벼운 안부 톡을 하나 보내볼래요.",
+                    "아직은 긴장되니, 팩트만 가슴에 담고 며칠 더 지켜볼게요.",
+                    "생각보다 상대방도 별생각이 없었을 수 있겠네요.",
+                    "미움받을 용기가 조금 필요하다는 생각이 듭니다.",
+                    "혼자 끙끙 앓는 대신 가볍게 팩트를 확인해 보는 게 좋겠어요."
+                ];
+                return getRandomSubset(pool, 3);
+            }
+            const pool = [
+                "오늘 밤엔 정말 차 한 잔 마시며 폰을 꺼두고 싶네요.",
+                "창문을 열고 시원한 공기를 가슴 깊이 들이마셔 볼게요.",
+                "편안한 침대에 누워 나 자신에게 고생했다고 말해줄래요.",
+                "숨이 가빴던 하루인데, 크게 세 번 들이마셔 보려 해요.",
+                "오늘은 골치 아픈 고민은 접어두고 일찍 자고 싶습니다.",
+                "가벼운 산책을 하면서 굳어 있던 몸을 깨워보겠습니다."
+            ];
+            return getRandomSubset(pool, 3);
+        }
+        if (turn === 4) {
+            const pool = [
+                "마인드 디렉터님, 진심 어린 대화 나눠줘서 정말 고마워요!",
+                "생각과 감정을 정리하는 데 너무 큰 힘이 되었어요.",
+                "언제든 마음이 꼬일 때 다시 찾아올게요!",
+                "제 감정에 휘말리지 않고 사실을 보는 법을 배웠어요.",
+                "머릿속 소설을 끝내고 오늘 밤은 편안히 잘 수 있겠어요.",
+                "제 마음에 따뜻한 평화가 깃드는 기분입니다."
+            ];
+            return getRandomSubset(pool, 3);
+        }
+        return []; // 5턴 이후는 추천 질문 없음
+    }
